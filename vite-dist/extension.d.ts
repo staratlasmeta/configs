@@ -1,0 +1,12 @@
+import { crx, ManifestV3Export } from '@crxjs/vite-plugin';
+import { UserConfig } from 'vite';
+/**
+ * Config for building browser extensions.
+ * @param manifest - The manifest for the extension.
+ * @param options - The options for this config.
+ * @param options.crx - The options for the crx plugin.
+ */
+export declare const extensionConfig: (manifest: ManifestV3Export, options?: {
+    crx?: Exclude<Parameters<typeof crx>[0], "manifest">;
+}) => UserConfig;
+//# sourceMappingURL=extension.d.ts.map
