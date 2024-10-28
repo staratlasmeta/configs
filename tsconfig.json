@@ -1,4 +1,7 @@
 {
   "extends": "./tsconfig/tsconfig.base.json",
-  "include": ["vite"]
+  "compilerOptions": {
+    "noEmit": false
+  },
+  "include": ["vite/**/*.ts"]
 }

@@ -1,17 +1,8 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.tailwindConfig = exports.solidConfig = exports.polyfillConfig = exports.libConfig = exports.extensionConfig = exports.combineConfigs = exports.cleanupConfig = void 0;
-var cleanup_1 = require("./cleanup");
-Object.defineProperty(exports, "cleanupConfig", { enumerable: true, get: function () { return cleanup_1.cleanupConfig; } });
-var combine_1 = require("./combine");
-Object.defineProperty(exports, "combineConfigs", { enumerable: true, get: function () { return combine_1.combineConfigs; } });
-var extension_1 = require("./extension");
-Object.defineProperty(exports, "extensionConfig", { enumerable: true, get: function () { return extension_1.extensionConfig; } });
-var lib_1 = require("./lib");
-Object.defineProperty(exports, "libConfig", { enumerable: true, get: function () { return lib_1.libConfig; } });
-var polyfill_1 = require("./polyfill");
-Object.defineProperty(exports, "polyfillConfig", { enumerable: true, get: function () { return polyfill_1.polyfillConfig; } });
-var solid_1 = require("./solid");
-Object.defineProperty(exports, "solidConfig", { enumerable: true, get: function () { return solid_1.solidConfig; } });
-var tailwind_1 = require("./tailwind");
-Object.defineProperty(exports, "tailwindConfig", { enumerable: true, get: function () { return tailwind_1.tailwindConfig; } });
+export { cleanupConfig } from './cleanup';
+export { combineConfigs } from './combine';
+export { extensionConfig } from './extension';
+export { libConfig } from './lib';
+export { polyfillConfig } from './polyfill';
+export { solidConfig } from './solid';
+export { tailwindConfig } from './tailwind';
+//# sourceMappingURL=index.js.map

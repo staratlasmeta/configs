@@ -2,8 +2,9 @@
   "name": "@staratlas/configs",
   "version": "0.0.0",
   "description": "",
+  "type": "module",
   "scripts": {
-    "build": "tsc --outDir vite-dist --declarationMap --declaration --project tsconfig.json",
+    "build": "tsc --outDir vite-dist --project tsconfig.json --sourceMap --declaration --declarationMap",
     "lint": "eslint .",
     "lint:fix": "eslint --fix ."
   },

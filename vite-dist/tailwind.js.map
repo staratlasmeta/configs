@@ -1,0 +1,1 @@
+{"version":3,"file":"tailwind.js","sourceRoot":"","sources":["../vite/tailwind.ts"],"names":[],"mappings":"AAAA,OAAO,YAAY,MAAM,cAAc,CAAC;AACxC,OAAO,WAAW,MAAM,aAAa,CAAC;AAGtC;;GAEG;AACH,MAAM,CAAC,MAAM,cAAc,GAAG,GAAe,EAAE,CAAC,CAAC;IAC/C,GAAG,EAAE;QACH,OAAO,EAAE;YACP,OAAO,EAAE,CAAC,WAAW,EAAE,YAAY,CAAC;SACrC;KACF;CACF,CAAC,CAAC"}
