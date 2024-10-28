@@ -4,7 +4,7 @@
   "description": "",
   "type": "module",
   "scripts": {
-    "build": "tsc --outDir vite-dist --project tsconfig.json --declaration && rollup vite-dist/index.js --file vite-dist/bundle.js",
+    "build": "rimraf vite-dist && tsc --outDir temp-dist --project tsconfig.json --declaration && rollup temp-dist/index.js --file vite-dist/bundle.js && rimraf temp-dist",
     "lint": "eslint .",
     "lint:fix": "eslint --fix ."
   },
@@ -30,6 +30,7 @@
     "eslint-plugin-unused-imports": "^4.1.4",
     "prettier": "^3.3.3",
     "prettier-plugin-organize-imports": "^4.1.0",
+    "rimraf": "^6.0.1",
     "rollup": "^4.24.2",
     "rollup-plugin-auto-external": "^2.0.0",
     "rollup-plugin-cleanup": "^3.2.1",
