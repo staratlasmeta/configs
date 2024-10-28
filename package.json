@@ -5,8 +5,7 @@
   "scripts": {
     "build": "tsc --outDir vite-dist --declarationMap --declaration --project tsconfig.json",
     "lint": "eslint .",
-    "lint:fix": "eslint --fix .",
-    "postinstall": "tsc --outDir vite-dist --declarationMap --declaration --project tsconfig.json"
+    "lint:fix": "eslint --fix ."
   },
   "exports": {
     "./eslint": "./eslint/index.mjs",
