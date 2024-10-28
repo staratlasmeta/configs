@@ -3,12 +3,17 @@
   "version": "0.0.0",
   "description": "",
   "scripts": {
+    "build": "tsc --outDir vite-dist --declarationMap --declaration --project tsconfig.json",
     "lint": "eslint .",
-    "lint:fix": "eslint --fix ."
+    "lint:fix": "eslint --fix .",
+    "postinstall": "tsc --outDir vite-dist --declarationMap --declaration --project tsconfig.json"
   },
   "exports": {
     "./eslint": "./eslint/index.mjs",
-    "./vite": "./vite/index.mts",
+    "./vite": {
+      "types": "./vite-dist/index.d.ts",
+      "import": "./vite-dist/index.js"
+    },
     "./prettier": "./prettier/index.mjs",
     "./base.json": "./tsconfig/tsconfig.base.json",
     "./solid.json": "./tsconfig/tsconfig.solid.json"
