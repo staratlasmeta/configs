@@ -9,4 +9,3 @@ import { UserConfig } from 'vite';
 export declare const extensionConfig: (manifest: ManifestV3Export, options?: {
     crx?: Exclude<Parameters<typeof crx>[0], "manifest">;
 }) => UserConfig;
-//# sourceMappingURL=extension.d.ts.map

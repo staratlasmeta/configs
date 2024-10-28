@@ -4,7 +4,7 @@
   "description": "",
   "type": "module",
   "scripts": {
-    "build": "tsc --outDir vite-dist --project tsconfig.json --sourceMap --declaration --declarationMap",
+    "build": "tsc --outDir vite-dist --project tsconfig.json --declaration && rollup vite-dist/index.js --file vite-dist/bundle.js",
     "lint": "eslint .",
     "lint:fix": "eslint --fix ."
   },
@@ -12,7 +12,7 @@
     "./eslint": "./eslint/index.mjs",
     "./vite": {
       "types": "./vite-dist/index.d.ts",
-      "import": "./vite-dist/index.js"
+      "import": "./vite-dist/bundle.js"
     },
     "./prettier": "./prettier/index.mjs",
     "./base.json": "./tsconfig/tsconfig.base.json",

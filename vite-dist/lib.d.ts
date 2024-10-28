@@ -13,4 +13,3 @@ export declare const libConfig: (entryName: InputOption, options?: {
     dtsPlugin?: Parameters<typeof dtsPlugin>[0];
     autoExternal?: Parameters<typeof autoExternal>[0];
 }) => UserConfig;
-//# sourceMappingURL=lib.d.ts.map

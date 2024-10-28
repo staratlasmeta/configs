@@ -11,4 +11,3 @@ export declare const solidConfig: (options?: {
     solidPlugin?: Parameters<typeof solidPlugin>[0];
     solidSvgPlugin?: Parameters<typeof solidSvgPlugin>[0];
 }) => UserConfig;
-//# sourceMappingURL=solid.d.ts.map

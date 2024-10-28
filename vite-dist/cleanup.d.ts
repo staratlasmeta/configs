@@ -8,4 +8,3 @@ import { UserConfig } from 'vite';
 export declare const cleanupConfig: (options?: {
     cleanupPlugin?: Parameters<typeof cleanupPlugin>[0];
 }) => UserConfig;
-//# sourceMappingURL=cleanup.d.ts.map
