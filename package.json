@@ -8,7 +8,7 @@
   },
   "exports": {
     "./eslint": "./eslint/index.mjs",
-    "./vite": "./vite/index.mjs",
+    "./vite": "./vite/index.mts",
     "./prettier": "./prettier/index.mjs",
     "./base.json": "./tsconfig/tsconfig.base.json",
     "./solid.json": "./tsconfig/tsconfig.solid.json"
