@@ -1,12 +1,11 @@
 import eslint from '@eslint/js';
-import prettierPlugin from 'eslint-plugin-prettier/recommended';
+import eslintConfigPrettier from 'eslint-config-prettier/flat';
 import unusedImports from 'eslint-plugin-unused-imports';
 import tseslint from 'typescript-eslint';
 
 export const base = tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.strict,
-  prettierPlugin,
   {
     plugins: {
       'unused-imports': unusedImports,
@@ -31,4 +30,5 @@ export const base = tseslint.config(
   {
     ignores: ['**/dist/*', '**/node_modules/*'],
   },
+  eslintConfigPrettier,
 );

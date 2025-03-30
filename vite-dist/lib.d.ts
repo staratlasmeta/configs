@@ -9,7 +9,10 @@ import dtsPlugin from 'vite-plugin-dts';
  * @param options.dtsPlugin - The options for the dts plugin.
  * @param options.autoExternal - The options for the auto external plugin.
  */
-export declare const libConfig: (entryName: InputOption, options?: {
+export declare const libConfig: (
+  entryName: InputOption,
+  options?: {
     dtsPlugin?: Parameters<typeof dtsPlugin>[0];
     autoExternal?: Parameters<typeof autoExternal>[0];
-}) => UserConfig;
+  },
+) => UserConfig;

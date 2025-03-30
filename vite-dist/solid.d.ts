@@ -8,6 +8,6 @@ import solidSvgPlugin from 'vite-plugin-solid-svg';
  * @param options.solidSvgPlugin - The options for the solid svg plugin.
  */
 export declare const solidConfig: (options?: {
-    solidPlugin?: Parameters<typeof solidPlugin>[0];
-    solidSvgPlugin?: Parameters<typeof solidSvgPlugin>[0];
+  solidPlugin?: Parameters<typeof solidPlugin>[0];
+  solidSvgPlugin?: Parameters<typeof solidSvgPlugin>[0];
 }) => UserConfig;

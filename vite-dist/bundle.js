@@ -1,12 +1,12 @@
-import cleanupPlugin from 'rollup-plugin-cleanup';
 import { crx } from '@crxjs/vite-plugin';
+import autoprefixer from 'autoprefixer';
 import autoExternal from 'rollup-plugin-auto-external';
+import cleanupPlugin from 'rollup-plugin-cleanup';
+import tailwindcss from 'tailwindcss';
 import dtsPlugin from 'vite-plugin-dts';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import solidPlugin from 'vite-plugin-solid';
 import solidSvgPlugin from 'vite-plugin-solid-svg';
-import autoprefixer from 'autoprefixer';
-import tailwindcss from 'tailwindcss';
 
 /**
  * Config for cleaning build using `rollup-plugin-cleanup`.
@@ -14,17 +14,17 @@ import tailwindcss from 'tailwindcss';
  * @param options.cleanupPlugin - The options for the cleanup plugin.
  */
 const cleanupConfig = (options = {}) => ({
-    build: {
-        rollupOptions: {
-            plugins: [
-                cleanupPlugin({
-                    comments: [],
-                    extensions: ['js', 'jsx', 'mjs', 'ts', 'tsx', 'mts'],
-                    ...options.cleanupPlugin,
-                }),
-            ],
-        },
+  build: {
+    rollupOptions: {
+      plugins: [
+        cleanupPlugin({
+          comments: [],
+          extensions: ['js', 'jsx', 'mjs', 'ts', 'tsx', 'mts'],
+          ...options.cleanupPlugin,
+        }),
+      ],
     },
+  },
 });
 
 /**
@@ -33,145 +33,150 @@ const cleanupConfig = (options = {}) => ({
  * @param configs - The configs to combine.
  */
 function combineConfigs(...configs) {
-    return configs.reduce((acc, config) => {
-        acc.root = config.root ?? acc.root;
-        acc.base = config.base ?? acc.base;
-        acc.mode = config.mode ?? acc.mode;
-        acc.cacheDir = config.cacheDir ?? acc.cacheDir;
-        acc.define = { ...acc.define, ...config.define };
-        if (config.plugins !== undefined) {
-            acc.plugins = [...(acc.plugins ?? []), ...config.plugins];
-        }
-        acc.resolve = combineResolve(acc.resolve, config.resolve);
-        acc.html = combineHtml(acc.html, config.html);
-        acc.css = combineCss(acc.css, config.css);
-        acc.json = combineJson(acc.json, config.json);
-        if (config.assetsInclude !== undefined) {
-            if (acc.assetsInclude === undefined) {
-                acc.assetsInclude = normalizeArray(config.assetsInclude);
-            }
-            else {
-                acc.assetsInclude = [
-                    ...normalizeArray(acc.assetsInclude),
-                    ...normalizeArray(config.assetsInclude),
-                ];
-            }
-        }
-        acc.esbuild = combineEsbuild(acc.esbuild, config.esbuild);
-        acc.server = combineServer(acc.server, config.server);
-        acc.build = combineBuild(acc.build, config.build);
-        acc.preview = combinePreview(acc.preview, config.preview);
-        acc.optimizeDeps = combineOptimizeDeps(acc.optimizeDeps, config.optimizeDeps);
-        acc.ssr = combineSsr(acc.ssr, config.ssr);
-        acc.experimental = combineExperimental(acc.experimental, config.experimental);
-        acc.legacy = combineLegacy(acc.legacy, config.legacy);
-        acc.logLevel = config.logLevel ?? acc.logLevel;
-        acc.customLogger = config.customLogger ?? acc.customLogger;
-        acc.clearScreen = config.clearScreen ?? acc.clearScreen;
-        acc.envDir = config.envDir ?? acc.envDir;
-        if (config.envPrefix !== undefined) {
-            acc.envPrefix = [
-                ...normalizeArray(acc.envPrefix),
-                ...normalizeArray(config.envPrefix),
-            ];
-        }
-        acc.worker = combineWorker(acc.worker, config.worker);
-        acc.appType = config.appType ?? acc.appType;
-        return acc;
-    }, {});
+  return configs.reduce((acc, config) => {
+    acc.root = config.root ?? acc.root;
+    acc.base = config.base ?? acc.base;
+    acc.mode = config.mode ?? acc.mode;
+    acc.cacheDir = config.cacheDir ?? acc.cacheDir;
+    acc.define = { ...acc.define, ...config.define };
+    if (config.plugins !== undefined) {
+      acc.plugins = [...(acc.plugins ?? []), ...config.plugins];
+    }
+    acc.resolve = combineResolve(acc.resolve, config.resolve);
+    acc.html = combineHtml(acc.html, config.html);
+    acc.css = combineCss(acc.css, config.css);
+    acc.json = combineJson(acc.json, config.json);
+    if (config.assetsInclude !== undefined) {
+      if (acc.assetsInclude === undefined) {
+        acc.assetsInclude = normalizeArray(config.assetsInclude);
+      } else {
+        acc.assetsInclude = [
+          ...normalizeArray(acc.assetsInclude),
+          ...normalizeArray(config.assetsInclude),
+        ];
+      }
+    }
+    acc.esbuild = combineEsbuild(acc.esbuild, config.esbuild);
+    acc.server = combineServer(acc.server, config.server);
+    acc.build = combineBuild(acc.build, config.build);
+    acc.preview = combinePreview(acc.preview, config.preview);
+    acc.optimizeDeps = combineOptimizeDeps(
+      acc.optimizeDeps,
+      config.optimizeDeps,
+    );
+    acc.ssr = combineSsr(acc.ssr, config.ssr);
+    acc.experimental = combineExperimental(
+      acc.experimental,
+      config.experimental,
+    );
+    acc.legacy = combineLegacy(acc.legacy, config.legacy);
+    acc.logLevel = config.logLevel ?? acc.logLevel;
+    acc.customLogger = config.customLogger ?? acc.customLogger;
+    acc.clearScreen = config.clearScreen ?? acc.clearScreen;
+    acc.envDir = config.envDir ?? acc.envDir;
+    if (config.envPrefix !== undefined) {
+      acc.envPrefix = [
+        ...normalizeArray(acc.envPrefix),
+        ...normalizeArray(config.envPrefix),
+      ];
+    }
+    acc.worker = combineWorker(acc.worker, config.worker);
+    acc.appType = config.appType ?? acc.appType;
+    return acc;
+  }, {});
 }
 function normalizeArray(value) {
-    return Array.isArray(value) ? value : value === undefined ? [] : [value];
+  return Array.isArray(value) ? value : value === undefined ? [] : [value];
 }
 function combineResolve(c1, c2) {
-    return {
-        ...c1,
-        ...c2,
-        alias: { ...c1?.alias, ...c2?.alias },
-    };
+  return {
+    ...c1,
+    ...c2,
+    alias: { ...c1?.alias, ...c2?.alias },
+  };
 }
 function combineHtml(c1, c2) {
-    return {
-        ...c1,
-        ...c2,
-    };
+  return {
+    ...c1,
+    ...c2,
+  };
 }
 function combineCss(c1, c2) {
-    return {
-        ...c1,
-        ...c2,
-    };
+  return {
+    ...c1,
+    ...c2,
+  };
 }
 function combineJson(c1, c2) {
-    return {
-        ...c1,
-        ...c2,
-    };
+  return {
+    ...c1,
+    ...c2,
+  };
 }
 function combineEsbuild(c1, c2) {
-    return {
-        ...c1,
-        ...c2,
-    };
+  return {
+    ...c1,
+    ...c2,
+  };
 }
 function combineServer(c1, c2) {
-    return {
-        ...c1,
-        ...c2,
-    };
+  return {
+    ...c1,
+    ...c2,
+  };
 }
 function combineBuild(c1, c2) {
-    return {
-        ...c1,
-        ...c2,
-        rollupOptions: combineRollupOptions(c1?.rollupOptions, c2?.rollupOptions),
-    };
+  return {
+    ...c1,
+    ...c2,
+    rollupOptions: combineRollupOptions(c1?.rollupOptions, c2?.rollupOptions),
+  };
 }
 function combineRollupOptions(c1, c2) {
-    return {
-        ...c1,
-        ...c2,
-        plugins: combineRollupPlugins(c1?.plugins, c2?.plugins),
-    };
+  return {
+    ...c1,
+    ...c2,
+    plugins: combineRollupPlugins(c1?.plugins, c2?.plugins),
+  };
 }
 function combineRollupPlugins(c1, c2) {
-    return [c1, c2];
+  return [c1, c2];
 }
 function combinePreview(c1, c2) {
-    return {
-        ...c1,
-        ...c2,
-    };
+  return {
+    ...c1,
+    ...c2,
+  };
 }
 function combineOptimizeDeps(c1, c2) {
-    return {
-        ...c1,
-        ...c2,
-    };
+  return {
+    ...c1,
+    ...c2,
+  };
 }
 function combineSsr(c1, c2) {
-    return {
-        ...c1,
-        ...c2,
-    };
+  return {
+    ...c1,
+    ...c2,
+  };
 }
 function combineExperimental(c1, c2) {
-    return {
-        ...c1,
-        ...c2,
-    };
+  return {
+    ...c1,
+    ...c2,
+  };
 }
 function combineLegacy(c1, c2) {
-    return {
-        ...c1,
-        ...c2,
-    };
+  return {
+    ...c1,
+    ...c2,
+  };
 }
 function combineWorker(c1, c2) {
-    return {
-        ...c1,
-        ...c2,
-    };
+  return {
+    ...c1,
+    ...c2,
+  };
 }
 
 /**
@@ -181,7 +186,7 @@ function combineWorker(c1, c2) {
  * @param options.crx - The options for the crx plugin.
  */
 const extensionConfig = (manifest, options = {}) => ({
-    plugins: [crx({ manifest, ...options.crx })],
+  plugins: [crx({ manifest, ...options.crx })],
 });
 
 /**
@@ -192,28 +197,28 @@ const extensionConfig = (manifest, options = {}) => ({
  * @param options.autoExternal - The options for the auto external plugin.
  */
 const libConfig = (entryName, options = {}) => ({
-    plugins: [dtsPlugin({ rollupTypes: true, ...options.dtsPlugin })],
-    build: {
-        rollupOptions: {
-            plugins: [autoExternal(options.autoExternal)],
-            external: [
-                'solid-js',
-                'solid-js/web',
-                'solid-js/store',
-                'solid-js/jsx-runtime',
-                'react',
-                'react/jsx-runtime',
-            ],
-        },
-        lib: {
-            entry: entryName,
-            formats: ['es', 'cjs'],
-            fileName: (format) => `dist.${format}.js`,
-        },
-        target: 'esnext',
-        sourcemap: true,
-        emptyOutDir: true,
+  plugins: [dtsPlugin({ rollupTypes: true, ...options.dtsPlugin })],
+  build: {
+    rollupOptions: {
+      plugins: [autoExternal(options.autoExternal)],
+      external: [
+        'solid-js',
+        'solid-js/web',
+        'solid-js/store',
+        'solid-js/jsx-runtime',
+        'react',
+        'react/jsx-runtime',
+      ],
     },
+    lib: {
+      entry: entryName,
+      formats: ['es', 'cjs'],
+      fileName: (format) => `dist.${format}.js`,
+    },
+    target: 'esnext',
+    sourcemap: true,
+    emptyOutDir: true,
+  },
 });
 
 /**
@@ -222,7 +227,7 @@ const libConfig = (entryName, options = {}) => ({
  * @param options.nodePolyfills - The options for the node polyfills plugin.
  */
 const polyfillConfig = (options = {}) => ({
-    plugins: [nodePolyfills(options.nodePolyfills)],
+  plugins: [nodePolyfills(options.nodePolyfills)],
 });
 
 /**
@@ -232,21 +237,29 @@ const polyfillConfig = (options = {}) => ({
  * @param options.solidSvgPlugin - The options for the solid svg plugin.
  */
 const solidConfig = (options = {}) => ({
-    plugins: [
-        solidPlugin(options.solidPlugin),
-        solidSvgPlugin({ svgo: {}, ...options.solidSvgPlugin }),
-    ],
+  plugins: [
+    solidPlugin(options.solidPlugin),
+    solidSvgPlugin({ svgo: {}, ...options.solidSvgPlugin }),
+  ],
 });
 
 /**
  * Config for enabling Tailwind CSS.
  */
 const tailwindConfig = () => ({
-    css: {
-        postcss: {
-            plugins: [tailwindcss, autoprefixer],
-        },
+  css: {
+    postcss: {
+      plugins: [tailwindcss, autoprefixer],
     },
+  },
 });
 
-export { cleanupConfig, combineConfigs, extensionConfig, libConfig, polyfillConfig, solidConfig, tailwindConfig };
+export {
+  cleanupConfig,
+  combineConfigs,
+  extensionConfig,
+  libConfig,
+  polyfillConfig,
+  solidConfig,
+  tailwindConfig,
+};
