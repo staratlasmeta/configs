@@ -6,5 +6,5 @@ import { UserConfig } from 'vite';
  * @param options.cleanupPlugin - The options for the cleanup plugin.
  */
 export declare const cleanupConfig: (options?: {
-    cleanupPlugin?: Parameters<typeof cleanupPlugin>[0];
+  cleanupPlugin?: Parameters<typeof cleanupPlugin>[0];
 }) => UserConfig;
