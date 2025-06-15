@@ -20,7 +20,7 @@ export const libConfig = (
   plugins: [dtsPlugin({ rollupTypes: true, ...options.dtsPlugin })],
   build: {
     rollupOptions: {
-      plugins: [autoExternal(options.autoExternal)],
+      plugins: [async () => autoExternal(options.autoExternal)],
       external: [
         'solid-js',
         'solid-js/web',
