@@ -17,11 +17,12 @@ const cleanupConfig = (options = {}) => ({
   build: {
     rollupOptions: {
       plugins: [
-        cleanupPlugin({
-          comments: [],
-          extensions: ['js', 'jsx', 'mjs', 'ts', 'tsx', 'mts'],
-          ...options.cleanupPlugin,
-        }),
+        async () =>
+          cleanupPlugin({
+            comments: [],
+            extensions: ['js', 'jsx', 'mjs', 'ts', 'tsx', 'mts'],
+            ...options.cleanupPlugin,
+          }),
       ],
     },
   },
@@ -200,7 +201,7 @@ const libConfig = (entryName, options = {}) => ({
   plugins: [dtsPlugin({ rollupTypes: true, ...options.dtsPlugin })],
   build: {
     rollupOptions: {
-      plugins: [autoExternal(options.autoExternal)],
+      plugins: [async () => autoExternal(options.autoExternal)],
       external: [
         'solid-js',
         'solid-js/web',
