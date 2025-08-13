@@ -1,7 +1,7 @@
 # Star Atlas Configs
 
 # Usage
-How to setup a standard Star Atlas typescript repo.
+How to set up a standard Star Atlas TypeScript repo.
 
 ## Top Level
 ### `package.json`
@@ -90,7 +90,7 @@ const config: UserConfig = combineConfigs(
 export default config;
 ```
 
-- `libConfig`: Takes the entrypoint for the library as an argument, our standard enttypoint is `src/index.ts`.
+- `libConfig`: Takes the entrypoint for the library as an argument, our standard entrypoint is `src/index.ts`.
 - `cleanupConfig`: Removes unused code from the build and comments.
 
 ### `packages/<package_folder>/tsconfig.json`
@@ -140,7 +140,7 @@ export default config;
 - `base`: Takes arguments of the root directory, the tsconfig path, and a list of non-ts files that we still want to lint.
 
 ## Adding SolidJS
-To add SolidJS we add a few more configurations.
+To add SolidJS, we add a few more configurations.
 
 ### `packages/<package_folder>/vite.config.ts`
 ```ts
@@ -199,7 +199,7 @@ export default config;
 - We add the solid config.
 
 ## Website instead of Library
-To create a website instead of a library we just don't include the `libConfig` and `cleanupConfig` then add in the `polyfillConfig`. Solid is optional but included here for completeness.
+To create a website instead of a library, we just don't include the `libConfig` and `cleanupConfig` then add in the `polyfillConfig`. Solid is optional but included here for completeness.
 
 We also need to add an index.html pointing to our entrypoint. Example Solid app below.
 
