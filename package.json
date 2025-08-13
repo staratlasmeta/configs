@@ -17,7 +17,8 @@
     "./eslint",
     "./prettier",
     "./tsconfig",
-    "./vite"
+    "./vite",
+    "./README.md"
   ],
   "exports": {
     "./eslint": {
