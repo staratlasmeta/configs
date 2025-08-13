@@ -17,7 +17,7 @@ export const tailwind = (config) => ({
 });
 
 /**
- * @param configs {import('prettier').Options} Configs to combine
+ * @param configs {import('prettier').Options[]} Configs to combine
  * @return {import('prettier').Options}
  */
 export function combineConfigs(...configs) {

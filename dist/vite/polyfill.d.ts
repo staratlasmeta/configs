@@ -6,5 +6,6 @@ import { nodePolyfills } from 'vite-plugin-node-polyfills';
  * @param options.nodePolyfills - The options for the node polyfills plugin.
  */
 export declare const polyfillConfig: (options?: {
-  nodePolyfills?: Parameters<typeof nodePolyfills>[0];
+    nodePolyfills?: Parameters<typeof nodePolyfills>[0];
 }) => UserConfig;
+//# sourceMappingURL=polyfill.d.ts.map

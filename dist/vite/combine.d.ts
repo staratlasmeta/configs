@@ -5,3 +5,4 @@ import { UserConfig } from 'vite';
  * @param configs - The configs to combine.
  */
 export declare function combineConfigs(...configs: UserConfig[]): UserConfig;
+//# sourceMappingURL=combine.d.ts.map

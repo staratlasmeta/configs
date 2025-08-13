@@ -1,4 +1,4 @@
-import { BuildOptions, UserConfig } from 'vite';
+import { Alias, BuildOptions, UserConfig } from 'vite';
 
 /**
  * Will overwrite with later values.
@@ -68,10 +68,41 @@ function combineResolve(
   c1?: UserConfig['resolve'],
   c2?: UserConfig['resolve'],
 ): UserConfig['resolve'] {
+  const alias: Alias[] = [];
+  const c1Alias = c1?.alias;
+  if (Array.isArray(c1?.alias)) {
+    const c1AliasArray = c1Alias as Alias[];
+    for (const value of c1AliasArray) {
+      alias.push(value);
+    }
+  } else {
+    const c1AliasObject = c1Alias as {
+      [find: string]: string;
+    };
+    for (const [key, value] of Object.entries(c1AliasObject)) {
+      alias.push({ find: key, replacement: value });
+    }
+  }
+
+  const c2Alias = c2?.alias;
+  if (Array.isArray(c2?.alias)) {
+    const c2AliasArray = c2Alias as Alias[];
+    for (const value of c2AliasArray) {
+      alias.push(value);
+    }
+  } else {
+    const c2AliasObject = c2Alias as {
+      [find: string]: string;
+    };
+    for (const [key, value] of Object.entries(c2AliasObject)) {
+      alias.push({ find: key, replacement: value });
+    }
+  }
+
   return {
     ...c1,
     ...c2,
-    alias: { ...c1?.alias, ...c2?.alias },
+    alias,
   };
 }
 

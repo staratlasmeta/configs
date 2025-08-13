@@ -20,14 +20,16 @@ export const libConfig = (
   plugins: [dtsPlugin({ rollupTypes: true, ...options.dtsPlugin })],
   build: {
     rollupOptions: {
-      plugins: [async () => autoExternal(options.autoExternal)],
+      plugins: [() => autoExternal(options.autoExternal)],
       external: [
         'solid-js',
-        'solid-js/web',
-        'solid-js/store',
-        'solid-js/jsx-runtime',
         'react',
-        'react/jsx-runtime',
+        'zod',
+        new RegExp('^solid-js/.*'),
+        new RegExp('^react/.*'),
+        new RegExp('^@solidjs/.*'),
+        new RegExp('^zod/.*'),
+        new RegExp('^@solana/.*'),
       ],
     },
     lib: {

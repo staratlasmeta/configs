@@ -12,7 +12,7 @@ export const cleanupConfig = (
   build: {
     rollupOptions: {
       plugins: [
-        async () =>
+        () =>
           cleanupPlugin({
             comments: [],
             extensions: ['js', 'jsx', 'mjs', 'ts', 'tsx', 'mts'],

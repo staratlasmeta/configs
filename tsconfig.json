@@ -1,7 +1,14 @@
 {
   "extends": "./tsconfig/tsconfig.base.json",
   "compilerOptions": {
-    "noEmit": false
+    "declaration": false,
+    "declarationMap": false
   },
-  "include": ["vite/**/*.ts"]
+  "include": [
+    "eslint",
+    "eslint.config.ts",
+    "rollup-eslint.config.ts",
+    "rollup-vite.config.ts",
+    "vite"
+  ]
 }
