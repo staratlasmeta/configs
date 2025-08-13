@@ -245,3 +245,5 @@ const App = () => {
 
 render(() => <App />, root);
 ```
+# Building this library
+Just run `pnpm build` to build the distribution files. Distribution files are included in the repo, so git dependencies are supported.
