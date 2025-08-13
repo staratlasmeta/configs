@@ -1,1 +1,1 @@
-{"version":3,"file":"base.d.ts","sourceRoot":"","sources":["../../eslint/base.ts"],"names":[],"mappings":"AAGA,OAAiB,EAAE,WAAW,EAAE,MAAM,mBAAmB,CAAC;AAE1D,eAAO,MAAM,IAAI,GACf,iBAAiB,MAAM,EACvB,UAAU,MAAM,EAChB,qBAAqB,MAAM,EAAE,KAC5B,WAqCA,CAAC"}
+{"version":3,"file":"base.d.ts","sourceRoot":"","sources":["../../eslint/base.ts"],"names":[],"mappings":"AAGA,OAAiB,EAAE,WAAW,EAAE,MAAM,mBAAmB,CAAC;AAE1D,eAAO,MAAM,IAAI,GACf,iBAAiB,MAAM,EACvB,UAAU,MAAM,EAChB,sBAAsB,MAAM,EAAE,KAC7B,WAwCA,CAAC"}

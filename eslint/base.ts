@@ -45,6 +45,6 @@ export const base = (
     },
     eslintPrettier,
     {
-      ignores: ['**/dist', '**/node_modules'],
+      ignores: ['**/dist/**/*', '**/node_modules/**/*'],
     },
   );

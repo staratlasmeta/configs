@@ -86,29 +86,33 @@ function normalizeArray(value) {
 function combineResolve(c1, c2) {
     const alias = [];
     const c1Alias = c1?.alias;
-    if (Array.isArray(c1?.alias)) {
-        const c1AliasArray = c1Alias;
-        for (const value of c1AliasArray) {
-            alias.push(value);
+    if (c1Alias !== undefined) {
+        if (Array.isArray(c1?.alias)) {
+            const c1AliasArray = c1Alias;
+            for (const value of c1AliasArray) {
+                alias.push(value);
+            }
         }
-    }
-    else {
-        const c1AliasObject = c1Alias;
-        for (const [key, value] of Object.entries(c1AliasObject)) {
-            alias.push({ find: key, replacement: value });
+        else {
+            const c1AliasObject = c1Alias;
+            for (const [key, value] of Object.entries(c1AliasObject)) {
+                alias.push({ find: key, replacement: value });
+            }
         }
     }
     const c2Alias = c2?.alias;
-    if (Array.isArray(c2?.alias)) {
-        const c2AliasArray = c2Alias;
-        for (const value of c2AliasArray) {
-            alias.push(value);
+    if (c2Alias !== undefined) {
+        if (Array.isArray(c2?.alias)) {
+            const c2AliasArray = c2Alias;
+            for (const value of c2AliasArray) {
+                alias.push(value);
+            }
         }
-    }
-    else {
-        const c2AliasObject = c2Alias;
-        for (const [key, value] of Object.entries(c2AliasObject)) {
-            alias.push({ find: key, replacement: value });
+        else {
+            const c2AliasObject = c2Alias;
+            for (const [key, value] of Object.entries(c2AliasObject)) {
+                alias.push({ find: key, replacement: value });
+            }
         }
     }
     return {

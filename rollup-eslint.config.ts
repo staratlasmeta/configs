@@ -27,4 +27,8 @@ export default {
     }),
     autoExternal(),
   ],
+  external: [
+    'eslint-plugin-solid/configs/typescript',
+    'eslint-plugin-prettier/recommended',
+  ],
 } satisfies RollupOptions;

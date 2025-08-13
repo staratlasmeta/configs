@@ -7,7 +7,9 @@
   "include": [
     "eslint",
     "eslint.config.ts",
+    "prettier",
     "rollup-eslint.config.ts",
+    "rollup-prettier.config.ts",
     "rollup-vite.config.ts",
     "vite"
   ]

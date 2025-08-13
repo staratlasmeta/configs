@@ -34,7 +34,9 @@ const base = (tsconfigRootDir, tsConfig, allowDefaultProject) => tseslint.config
         'no-restricted-syntax': 'off',
         'import/no-unresolved': 'off',
     },
-}, eslintPrettier);
+}, eslintPrettier, {
+    ignores: ['**/dist/**/*', '**/node_modules/**/*'],
+});
 
 export { base };
 //# sourceMappingURL=esm.js.map

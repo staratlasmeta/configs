@@ -36,7 +36,9 @@ const base = (tsconfigRootDir, tsConfig, allowDefaultProject) => tseslint.config
         'no-restricted-syntax': 'off',
         'import/no-unresolved': 'off',
     },
-}, eslintPrettier);
+}, eslintPrettier, {
+    ignores: ['**/dist/**/*', '**/node_modules/**/*'],
+});
 
 exports.solid = typescript;
 exports.base = base;
