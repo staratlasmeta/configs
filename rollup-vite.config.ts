@@ -1,4 +1,5 @@
 import typescript from '@rollup/plugin-typescript';
+import path from 'path';
 import { RollupOptions } from 'rollup';
 import autoExternal from 'rollup-plugin-auto-external';
 import tsConfig from './tsconfig/tsconfig.base.json' with { type: 'json' };
@@ -25,6 +26,11 @@ export default {
       },
       include: ['vite/**/*.ts'],
     }),
-    autoExternal(),
+    autoExternal({
+      builtins: true,
+      dependencies: true,
+      peerDependencies: true,
+      packagePath: path.resolve(process.cwd(), 'package.json'),
+    }),
   ],
 } satisfies RollupOptions;
