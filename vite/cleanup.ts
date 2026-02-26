@@ -1,5 +1,5 @@
 import cleanupPlugin from 'rollup-plugin-cleanup';
-import { UserConfig } from 'vite';
+import type { UserConfig } from 'vite';
 
 /**
  * Config for cleaning build using `rollup-plugin-cleanup`.

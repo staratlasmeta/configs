@@ -1,4 +1,4 @@
-import { UserConfig } from 'vite';
+import type { UserConfig } from 'vite';
 /**
  * Will overwrite with later values.
  * Not completely correct, may need to update if some combine wrong.

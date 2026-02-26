@@ -1,6 +1,6 @@
-import { InputOption } from 'rollup';
+import type { InputOption } from 'rollup';
 import autoExternal from 'rollup-plugin-auto-external';
-import { UserConfig } from 'vite';
+import type { UserConfig } from 'vite';
 import dtsPlugin from 'vite-plugin-dts';
 
 /**
@@ -17,10 +17,14 @@ export const libConfig = (
     autoExternal?: Parameters<typeof autoExternal>[0];
   } = {},
 ): UserConfig => ({
-  plugins: [dtsPlugin({ rollupTypes: true, ...options.dtsPlugin })],
   build: {
+    emptyOutDir: true,
+    lib: {
+      entry: entryName,
+      fileName: (format) => `dist.${format}.js`,
+      formats: ['es', 'cjs'],
+    },
     rollupOptions: {
-      plugins: [() => autoExternal(options.autoExternal)],
       external: [
         'solid-js',
         'react',
@@ -31,14 +35,10 @@ export const libConfig = (
         new RegExp('^zod/.*'),
         new RegExp('^@solana/.*'),
       ],
+      plugins: [() => autoExternal(options.autoExternal)],
     },
-    lib: {
-      entry: entryName,
-      formats: ['es', 'cjs'],
-      fileName: (format) => `dist.${format}.js`,
-    },
-    target: 'esnext',
     sourcemap: true,
-    emptyOutDir: true,
+    target: 'esnext',
   },
+  plugins: [dtsPlugin({ rollupTypes: true, ...options.dtsPlugin })],
 });

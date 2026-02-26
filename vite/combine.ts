@@ -1,4 +1,4 @@
-import { Alias, BuildOptions, UserConfig } from 'vite';
+import type { Alias, BuildOptions, UserConfig } from 'vite';
 
 /**
  * Will overwrite with later values.
@@ -33,25 +33,16 @@ export function combineConfigs(...configs: UserConfig[]): UserConfig {
     acc.server = combineServer(acc.server, config.server);
     acc.build = combineBuild(acc.build, config.build);
     acc.preview = combinePreview(acc.preview, config.preview);
-    acc.optimizeDeps = combineOptimizeDeps(
-      acc.optimizeDeps,
-      config.optimizeDeps,
-    );
+    acc.optimizeDeps = combineOptimizeDeps(acc.optimizeDeps, config.optimizeDeps);
     acc.ssr = combineSsr(acc.ssr, config.ssr);
-    acc.experimental = combineExperimental(
-      acc.experimental,
-      config.experimental,
-    );
+    acc.experimental = combineExperimental(acc.experimental, config.experimental);
     acc.legacy = combineLegacy(acc.legacy, config.legacy);
     acc.logLevel = config.logLevel ?? acc.logLevel;
     acc.customLogger = config.customLogger ?? acc.customLogger;
     acc.clearScreen = config.clearScreen ?? acc.clearScreen;
     acc.envDir = config.envDir ?? acc.envDir;
     if (config.envPrefix !== undefined) {
-      acc.envPrefix = [
-        ...normalizeArray(acc.envPrefix),
-        ...normalizeArray(config.envPrefix),
-      ];
+      acc.envPrefix = [...normalizeArray(acc.envPrefix), ...normalizeArray(config.envPrefix)];
     }
     acc.worker = combineWorker(acc.worker, config.worker);
     acc.appType = config.appType ?? acc.appType;
@@ -61,7 +52,7 @@ export function combineConfigs(...configs: UserConfig[]): UserConfig {
 }
 
 function normalizeArray<T>(value: T | T[] | undefined): T[] {
-  return Array.isArray(value) ? value : value === undefined ? [] : [value];
+  return Array.isArray(value) ? value : (value === undefined ? [] : [value]);
 }
 
 function combineResolve(
@@ -77,9 +68,7 @@ function combineResolve(
         alias.push(value);
       }
     } else {
-      const c1AliasObject = c1Alias as {
-        [find: string]: string;
-      };
+      const c1AliasObject = c1Alias as Record<string, string>;
       for (const [key, value] of Object.entries(c1AliasObject)) {
         alias.push({ find: key, replacement: value });
       }
@@ -94,9 +83,7 @@ function combineResolve(
         alias.push(value);
       }
     } else {
-      const c2AliasObject = c2Alias as {
-        [find: string]: string;
-      };
+      const c2AliasObject = c2Alias as Record<string, string>;
       for (const [key, value] of Object.entries(c2AliasObject)) {
         alias.push({ find: key, replacement: value });
       }
@@ -110,30 +97,21 @@ function combineResolve(
   };
 }
 
-function combineHtml(
-  c1?: UserConfig['html'],
-  c2?: UserConfig['html'],
-): UserConfig['html'] {
+function combineHtml(c1?: UserConfig['html'], c2?: UserConfig['html']): UserConfig['html'] {
   return {
     ...c1,
     ...c2,
   };
 }
 
-function combineCss(
-  c1?: UserConfig['css'],
-  c2?: UserConfig['css'],
-): UserConfig['css'] {
+function combineCss(c1?: UserConfig['css'], c2?: UserConfig['css']): UserConfig['css'] {
   return {
     ...c1,
     ...c2,
   };
 }
 
-function combineJson(
-  c1?: UserConfig['json'],
-  c2?: UserConfig['json'],
-): UserConfig['json'] {
+function combineJson(c1?: UserConfig['json'], c2?: UserConfig['json']): UserConfig['json'] {
   return {
     ...c1,
     ...c2,
@@ -150,20 +128,14 @@ function combineEsbuild(
   };
 }
 
-function combineServer(
-  c1?: UserConfig['server'],
-  c2?: UserConfig['server'],
-): UserConfig['server'] {
+function combineServer(c1?: UserConfig['server'], c2?: UserConfig['server']): UserConfig['server'] {
   return {
     ...c1,
     ...c2,
   };
 }
 
-function combineBuild(
-  c1?: UserConfig['build'],
-  c2?: UserConfig['build'],
-): UserConfig['build'] {
+function combineBuild(c1?: UserConfig['build'], c2?: UserConfig['build']): UserConfig['build'] {
   return {
     ...c1,
     ...c2,
@@ -209,10 +181,7 @@ function combineOptimizeDeps(
   };
 }
 
-function combineSsr(
-  c1?: UserConfig['ssr'],
-  c2?: UserConfig['ssr'],
-): UserConfig['ssr'] {
+function combineSsr(c1?: UserConfig['ssr'], c2?: UserConfig['ssr']): UserConfig['ssr'] {
   return {
     ...c1,
     ...c2,
@@ -229,20 +198,14 @@ function combineExperimental(
   };
 }
 
-function combineLegacy(
-  c1?: UserConfig['legacy'],
-  c2?: UserConfig['legacy'],
-): UserConfig['legacy'] {
+function combineLegacy(c1?: UserConfig['legacy'], c2?: UserConfig['legacy']): UserConfig['legacy'] {
   return {
     ...c1,
     ...c2,
   };
 }
 
-function combineWorker(
-  c1?: UserConfig['worker'],
-  c2?: UserConfig['worker'],
-): UserConfig['worker'] {
+function combineWorker(c1?: UserConfig['worker'], c2?: UserConfig['worker']): UserConfig['worker'] {
   return {
     ...c1,
     ...c2,

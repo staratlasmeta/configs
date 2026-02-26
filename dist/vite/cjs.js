@@ -5,7 +5,7 @@ var vitePlugin = require('@crxjs/vite-plugin');
 var autoExternal = require('rollup-plugin-auto-external');
 var dtsPlugin = require('vite-plugin-dts');
 var vitePluginNodePolyfills = require('vite-plugin-node-polyfills');
-var solidPlugin = require('vite-plugin-solid');
+var solidPlugin = require('vite-plugin-solid-oxc');
 var solidSvgPlugin = require('vite-plugin-solid-svg');
 var autoprefixer = require('autoprefixer');
 var tailwindcss = require('tailwindcss');
@@ -72,10 +72,7 @@ function combineConfigs(...configs) {
         acc.clearScreen = config.clearScreen ?? acc.clearScreen;
         acc.envDir = config.envDir ?? acc.envDir;
         if (config.envPrefix !== undefined) {
-            acc.envPrefix = [
-                ...normalizeArray(acc.envPrefix),
-                ...normalizeArray(config.envPrefix),
-            ];
+            acc.envPrefix = [...normalizeArray(acc.envPrefix), ...normalizeArray(config.envPrefix)];
         }
         acc.worker = combineWorker(acc.worker, config.worker);
         acc.appType = config.appType ?? acc.appType;
@@ -83,7 +80,7 @@ function combineConfigs(...configs) {
     }, {});
 }
 function normalizeArray(value) {
-    return Array.isArray(value) ? value : value === undefined ? [] : [value];
+    return Array.isArray(value) ? value : (value === undefined ? [] : [value]);
 }
 function combineResolve(c1, c2) {
     const alias = [];
@@ -225,10 +222,14 @@ const extensionConfig = (manifest, options = {}) => ({
  * @param options.autoExternal - The options for the auto external plugin.
  */
 const libConfig = (entryName, options = {}) => ({
-    plugins: [dtsPlugin({ rollupTypes: true, ...options.dtsPlugin })],
     build: {
+        emptyOutDir: true,
+        lib: {
+            entry: entryName,
+            fileName: (format) => `dist.${format}.js`,
+            formats: ['es', 'cjs'],
+        },
         rollupOptions: {
-            plugins: [() => autoExternal(options.autoExternal)],
             external: [
                 'solid-js',
                 'react',
@@ -239,16 +240,12 @@ const libConfig = (entryName, options = {}) => ({
                 new RegExp('^zod/.*'),
                 new RegExp('^@solana/.*'),
             ],
+            plugins: [() => autoExternal(options.autoExternal)],
         },
-        lib: {
-            entry: entryName,
-            formats: ['es', 'cjs'],
-            fileName: (format) => `dist.${format}.js`,
-        },
-        target: 'esnext',
         sourcemap: true,
-        emptyOutDir: true,
+        target: 'esnext',
     },
+    plugins: [dtsPlugin({ rollupTypes: true, ...options.dtsPlugin })],
 });
 
 /**
@@ -261,14 +258,22 @@ const polyfillConfig = (options = {}) => ({
 });
 
 /**
- * Config for enabling solid-js and solid-svg plugins.
+ * Config for enabling the OXC-based SolidJS plugin and solid-svg plugin.
  * @param options - The options for this config.
- * @param options.solidPlugin - The options for the solid plugin.
+ * @param options.solidPlugin - The options for the solid plugin (merged over internal defaults).
  * @param options.solidSvgPlugin - The options for the solid svg plugin.
  */
 const solidConfig = (options = {}) => ({
     plugins: [
-        solidPlugin(options.solidPlugin),
+        solidPlugin({
+            module_name: 'solid-js/web',
+            generate: 'dom',
+            hydratable: false,
+            delegate_events: true,
+            wrap_conditionals: true,
+            context_to_custom_elements: true,
+            ...options.solidPlugin,
+        }),
         solidSvgPlugin({ svgo: {}, ...options.solidSvgPlugin }),
     ],
 });

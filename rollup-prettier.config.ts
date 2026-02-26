@@ -1,5 +1,5 @@
 import typescript from '@rollup/plugin-typescript';
-import { RollupOptions } from 'rollup';
+import type { RollupOptions } from 'rollup';
 import autoExternal from 'rollup-plugin-auto-external';
 import tsConfig from './tsconfig/tsconfig.base.json' with { type: 'json' };
 

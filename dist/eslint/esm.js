@@ -8,8 +8,8 @@ const base = (tsconfigRootDir, tsConfig, allowDefaultProject) => tseslint.config
     languageOptions: {
         parserOptions: {
             projectService: {
-                defaultProject: tsConfig,
                 allowDefaultProject,
+                defaultProject: tsConfig,
             },
             tsconfigRootDir,
         },
@@ -20,19 +20,19 @@ const base = (tsconfigRootDir, tsConfig, allowDefaultProject) => tseslint.config
     },
     rules: {
         '@typescript-eslint/no-unused-vars': 'off',
+        'import/no-unresolved': 'off',
+        'no-console': 'off',
+        'no-restricted-syntax': 'off',
         'unused-imports/no-unused-imports': 'warn',
         'unused-imports/no-unused-vars': [
             'warn',
             {
-                vars: 'all',
-                varsIgnorePattern: '^_',
                 args: 'after-used',
                 argsIgnorePattern: '^_',
+                vars: 'all',
+                varsIgnorePattern: '^_',
             },
         ],
-        'no-console': 'off',
-        'no-restricted-syntax': 'off',
-        'import/no-unresolved': 'off',
     },
 }, eslintPrettier, {
     ignores: ['**/dist/**/*', '**/node_modules/**/*'],

@@ -1,9 +1,10 @@
 import typescript from '@rollup/plugin-typescript';
-import { RollupOptions } from 'rollup';
+import type { RollupOptions } from 'rollup';
 import autoExternal from 'rollup-plugin-auto-external';
 import tsConfig from './tsconfig/tsconfig.base.json' with { type: 'json' };
 
 export default {
+  external: ['eslint-plugin-solid/configs/typescript', 'eslint-plugin-prettier/recommended'],
   input: 'eslint/index.ts',
   output: [
     {
@@ -26,9 +27,5 @@ export default {
       include: ['eslint/**/*'],
     }),
     autoExternal(),
-  ],
-  external: [
-    'eslint-plugin-solid/configs/typescript',
-    'eslint-plugin-prettier/recommended',
   ],
 } satisfies RollupOptions;

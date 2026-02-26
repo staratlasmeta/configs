@@ -1,0 +1,101 @@
+{
+  "plugins": ["unicorn", "typescript", "oxc", "import", "jest", "vitest", "promise", "node"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "env": {
+    "builtin": true
+  },
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/coverage/**",
+    "**/.next/**",
+    "**/.turbo/**",
+    "**/.vite/**",
+    "**/.pnpm-store/**"
+  ],
+  "rules": {
+    "no-console": "error",
+    "no-debugger": "error",
+    "no-alert": "error",
+    "eqeqeq": ["error", "always"],
+    "curly": ["error", "all"],
+    "prefer-const": ["error", { "destructuring": "all" }],
+    "no-var": "error",
+    "object-shorthand": ["warn", "always"],
+
+    "import/no-duplicates": "error",
+    "import/no-self-import": "error",
+    "import/no-cycle": "error",
+
+    "typescript/no-explicit-any": "error",
+    "typescript/explicit-function-return-type": "off",
+    "typescript/explicit-module-boundary-types": "off",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-unused-vars": [
+      "error",
+      {
+        "args": "all",
+        "argsIgnorePattern": "^_",
+        "caughtErrors": "all",
+        "caughtErrorsIgnorePattern": "^_",
+        "destructuredArrayIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "ignoreRestSiblings": true
+      }
+    ],
+    "node/no-process-env": "error"
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/*.{test,spec}.{ts,tsx,js,jsx,mts,cts}",
+        "**/__tests__/**/*.{ts,tsx,js,jsx,mts,cts}"
+      ],
+      "env": {
+        "node": true,
+        "jest": true,
+        "vitest": true
+      },
+      "rules": {
+        "no-console": "off",
+        "typescript/no-explicit-any": "off",
+        "typescript/no-non-null-assertion": "off",
+        "no-magic-numbers": "off"
+      }
+    },
+    {
+      "files": ["**/*.d.ts"],
+      "rules": {
+        "no-unused-vars": "off",
+        "typescript/no-unused-vars": "off",
+        "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": [
+        "**/*.config.{js,cjs,mjs,ts,mts,cts}",
+        "**/vite.config.{js,cjs,mjs,ts,mts,cts}",
+        "**/vitest.config.{js,cjs,mjs,ts,mts,cts}",
+        "**/eslint.config.{js,cjs,mjs,ts,mts,cts}",
+        "**/prettier.config.{js,cjs,mjs,ts,mts,cts}",
+        "**/rollup*.{js,cjs,mjs,ts,mts,cts}",
+        "**/scripts/**/*.{js,cjs,mjs,ts,mts,cts}"
+      ],
+      "env": {
+        "node": true
+      },
+      "rules": {
+        "no-console": "off",
+        "import/no-default-export": "off",
+        "typescript/no-var-requires": "off",
+        "typescript/no-require-imports": "off",
+        "unicorn/prefer-module": "off"
+      }
+    }
+  ]
+}
