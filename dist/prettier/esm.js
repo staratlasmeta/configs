@@ -1,7 +1,7 @@
 const base = {
+    plugins: ['prettier-plugin-organize-imports'],
     singleQuote: true,
     trailingComma: 'all',
-    plugins: ['prettier-plugin-organize-imports'],
 };
 const tailwind = (config) => ({
     plugins: ['prettier-plugin-tailwindcss'],

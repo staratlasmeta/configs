@@ -1,7 +1,8 @@
 import eslint from '@eslint/js';
 import eslintPrettier from 'eslint-plugin-prettier/recommended';
 import unusedImports from 'eslint-plugin-unused-imports';
-import tseslint, { ConfigArray } from 'typescript-eslint';
+import type { ConfigArray } from 'typescript-eslint';
+import tseslint from 'typescript-eslint';
 
 export const base = (
   tsconfigRootDir: string,
@@ -15,8 +16,8 @@ export const base = (
       languageOptions: {
         parserOptions: {
           projectService: {
-            defaultProject: tsConfig,
             allowDefaultProject,
+            defaultProject: tsConfig,
           },
           tsconfigRootDir,
         },
@@ -28,19 +29,19 @@ export const base = (
       },
       rules: {
         '@typescript-eslint/no-unused-vars': 'off',
+        'import/no-unresolved': 'off',
+        'no-console': 'off',
+        'no-restricted-syntax': 'off',
         'unused-imports/no-unused-imports': 'warn',
         'unused-imports/no-unused-vars': [
           'warn',
           {
-            vars: 'all',
-            varsIgnorePattern: '^_',
             args: 'after-used',
             argsIgnorePattern: '^_',
+            vars: 'all',
+            varsIgnorePattern: '^_',
           },
         ],
-        'no-console': 'off',
-        'no-restricted-syntax': 'off',
-        'import/no-unresolved': 'off',
       },
     },
     eslintPrettier,

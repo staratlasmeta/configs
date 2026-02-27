@@ -1,0 +1,40 @@
+{
+  "extends": ["./oxlint-master.json"],
+  "plugins": [
+    "react",
+    "unicorn",
+    "typescript",
+    "oxc",
+    "import",
+    "jest",
+    "vitest",
+    "jsx-a11y",
+    "promise",
+    "node"
+  ],
+  "env": {
+    "builtin": true,
+    "browser": true,
+    "node": false
+  },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react/jsx-filename-extension": "off",
+    "react/no-unknown-property": "error",
+    "react/no-array-index-key": "error",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/jsx-no-target-blank": "error",
+    "jsx-a11y/alt-text": "error",
+    "jsx-a11y/no-autofocus": "error",
+    "node/no-process-env": "off"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.{stories,story}.{ts,tsx,js,jsx,mts,cts}"],
+      "rules": {
+        "react/no-array-index-key": "off"
+      }
+    }
+  ]
+}

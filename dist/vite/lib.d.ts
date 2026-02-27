@@ -1,6 +1,6 @@
-import { InputOption } from 'rollup';
+import type { InputOption } from 'rollup';
 import autoExternal from 'rollup-plugin-auto-external';
-import { UserConfig } from 'vite';
+import type { UserConfig } from 'vite';
 import dtsPlugin from 'vite-plugin-dts';
 /**
  * Config for creating a library.

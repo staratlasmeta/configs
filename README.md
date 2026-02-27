@@ -1,249 +1,246 @@
-# Star Atlas Configs
+# @staratlas/configs
 
-# Usage
-How to set up a standard Star Atlas TypeScript repo.
+Shared configuration package for Star Atlas projects.
 
-## Top Level
-### `package.json`
+This package supports multiple toolchains (`oxc`, `vite`, `typescript`, plus legacy `eslint`/`prettier` exports), but you do not need to use all of it.
+
+## Get Exactly What You Need (Important)
+
+### What is actually minimal?
+
+There are two different kinds of “size”:
+
+1. `Usage size` (what your project actually imports/extends)
+2. `Install size` (what the package manager downloads)
+
+This package is a single npm package, so install-time contents are **not tree-shaken**.
+
+What you can minimize very effectively is the **usage surface** by using subpath exports.
+
+### Fast Matrix: Install Only What You Need
+
+| You need | Install | Use |
+| --- | --- | --- |
+| OXC lint + format only | `@staratlas/configs` `oxlint` `oxfmt` `typescript` | `@staratlas/configs/oxc/oxlint-master.json` + `@staratlas/configs/oxc/oxfmt-master.json` |
+| OXC lint (React) | `@staratlas/configs` `oxlint` `typescript` | `@staratlas/configs/oxc/oxlint-react.json` |
+| OXC lint (Next) | `@staratlas/configs` `oxlint` `typescript` | `@staratlas/configs/oxc/oxlint-next.json` |
+| TypeScript base only | `@staratlas/configs` `typescript` | `@staratlas/configs/base.json` |
+| TypeScript + Solid JSX | `@staratlas/configs` `typescript` | `@staratlas/configs/base.json` + `@staratlas/configs/solid.json` |
+| Vite helpers (library/site config helpers) | `@staratlas/configs` `vite` `typescript` | `@staratlas/configs/vite` |
+| Vite + Solid (OXC plugin) | `@staratlas/configs` `vite` `typescript` `solid-js` `vite-plugin-solid-oxc` `solid-jsx-oxc` `vite-plugin-solid-svg` | `@staratlas/configs/vite` + `solidConfig()` |
+
+Notes:
+
+- This matrix minimizes **what your project uses**, not what npm/pnpm downloads.
+- `@staratlas/configs` is one package, so install-time contents are shared.
+- Peer deps are marked optional, so you can skip unrelated tools.
+
+## Use Subpath Exports (Recommended)
+
+Use only the subpaths you need instead of importing broad modules.
+
+### OXC only (smallest usage surface)
+
+Use these files directly:
+
+- `@staratlas/configs/oxc/oxlint-master.json`
+- `@staratlas/configs/oxc/oxlint-react.json`
+- `@staratlas/configs/oxc/oxlint-next.json`
+- `@staratlas/configs/oxc/oxfmt-master.json`
+
+Example `package.json` scripts:
+
 ```json
 {
-  "name": "<repo_name>",
-  "private": true,
-  "packageManager": "pnpm@10.14.0",
   "scripts": {
-    "dev": "pnpm build && pnpm -r --parallel dev",
-    "build": "pnpm -r build",
-    "lint": "pnpm -r --parallel lint",
-    "lint:fix": "pnpm -r --parallel lint:fix"
-  },
-  "devDependencies": {
-    "@staratlas/configs": "^0.4.0",
-    "@types/node": "^24.2.1",
-    "eslint": "^9.33.0",
-    "prettier-plugin-organize-imports": "^4.2.0",
-    "typescript": "^5.9.2",
-    "vite": "^7.1.2"
+    "lint": "oxlint -c ./node_modules/@staratlas/configs/oxc/oxlint-master.json .",
+    "format": "oxfmt --check -c ./node_modules/@staratlas/configs/oxc/oxfmt-master.json .",
+    "format:fix": "oxfmt -c ./node_modules/@staratlas/configs/oxc/oxfmt-master.json ."
   }
 }
 ```
 
-- Replace `<repo_name>` with the name of your repo.
-- Versions should be regularly updated with `pnpm upgrade`.
-- pnpm version can be updated using `pnpm self-update`.
-- `@staratlas/configs`: Standard configuration files.
-- `@types/node`: Type definitions for Node.js. Needed for eslint configurations.
-- `prettier-plugin-organize-imports`: needed because prettier plugins cannot be only peer dependencies.
-- `typescript`: Typescript compiler.
-- `vite`: Vite dev server.`
+If you are using React or Next, swap the lint config:
 
-### `pnpm-workspace.yaml`
-```yaml
-packages:
-  - packages/*
+- React: `oxlint-react.json`
+- Next: `oxlint-next.json`
 
-onlyBuiltDependencies:
-  - esbuild
-```
+### TypeScript only
 
-- All packages will be in the `packages` directory.
-- `esbuild` is an approved build script. More may come with other dependencies, use `pnpm approve-builds` when prompted.
+Use TS config subpaths only:
 
-## Library Package (`packages/<package_folder>`)
-A package that has library code for other packages to use. Should be referenced by `"<package_name>": "workspace:^"`
+- `@staratlas/configs/base.json`
+- `@staratlas/configs/solid.json` (only if using Solid)
 
-### `packages/<package_folder>/package.json`
+Example `tsconfig.json` (library/app):
+
 ```json
 {
-    "name": "<package_name>",
-    "version": "<package_version>",
-    "type": "module",
-    "scripts": {
-        "dev": "vite build --watch",
-        "build": "vite build",
-        "lint": "eslint",
-        "lint:fix": "eslint --fix"
-    }
+  "extends": ["@staratlas/configs/base.json"],
+  "include": ["src"]
 }
 ```
 
-- Replace `<package_name>` with the name of your package.
-- Replace `<package_version>` with the version of your package.
-- `vite build --watch`: Vite dev server.
-- `vite build`: Vite build.
-- `eslint`: Eslint.
-- `eslint --fix`: Eslint fix.
+Example Solid project:
 
-### `packages/<package_folder>/vite.config.ts`
+```json
+{
+  "extends": ["@staratlas/configs/base.json", "@staratlas/configs/solid.json"],
+  "include": ["src"]
+}
+```
+
+### Vite helpers only
+
+Import only `@staratlas/configs/vite`:
+
 ```ts
-import {
-  cleanupConfig,
-  combineConfigs,
-  libConfig,
-} from '@staratlas/configs/vite';
-import { UserConfig } from 'vite';
+import { combineConfigs, libConfig, cleanupConfig } from '@staratlas/configs/vite';
+import type { UserConfig } from 'vite';
 
-const config: UserConfig = combineConfigs(
+export default combineConfigs(
   libConfig('src/index.ts'),
   cleanupConfig(),
-);
-
-export default config;
+) satisfies UserConfig;
 ```
 
-- `libConfig`: Takes the entrypoint for the library as an argument, our standard entrypoint is `src/index.ts`.
-- `cleanupConfig`: Removes unused code from the build and comments.
+Solid (OXC plugin) example:
 
-### `packages/<package_folder>/tsconfig.json`
-```json
-{
-    "extends": ["@staratlas/configs/base.json"],
-    "exclude": [
-        "node_modules",
-        "dist"
-    ],
-    "include": [
-        "src",
-        "vite.config.ts",
-        "eslint.config.ts"
-    ]
-}
-```
-
-- We extend the base config. Can be overwritten by adding `compilerOptions` to the `tsconfig.json`.
-
-### `packages/<package_folder>/prettier.config.mjs`
-```js
-import { base } from '@staratlas/configs/prettier';
-
-export default base;
-```
-
-- The only js configuration.
-- We extend the base config.
-
-### `packages/<package_folder>/eslint.config.ts`
 ```ts
-import { base, ConfigArray } from '@staratlas/configs/eslint';
-import { dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { combineConfigs, libConfig, cleanupConfig, solidConfig } from '@staratlas/configs/vite';
+import type { UserConfig } from 'vite';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const config: ConfigArray = [
-  ...base(__dirname, './tsconfig.json', ['prettier.config.mjs']),
-] satisfies ConfigArray;
-
-export default config;
-```
-
-- `base`: Takes arguments of the root directory, the tsconfig path, and a list of non-ts files that we still want to lint.
-
-## Adding SolidJS
-To add SolidJS, we add a few more configurations.
-
-### `packages/<package_folder>/vite.config.ts`
-```ts
-import {
-  cleanupConfig,
-  combineConfigs,
-  libConfig,
-  solidConfig,
-} from '@staratlas/configs/vite';
-import { UserConfig } from 'vite';
-
-const config: UserConfig = combineConfigs(
+export default combineConfigs(
   libConfig('src/index.tsx'),
   cleanupConfig(),
-  solidConfig(),
-);
-
-export default config;
+  solidConfig({
+    solidPlugin: {
+      hydratable: true
+    }
+  }),
+) satisfies UserConfig;
 ```
-- `src/index.tsx`: The entrypoint for the library. Now tsx for solid support.
-- `solidConfig`: Adds SolidJS support to the Vite config.
 
-### `packages/<package_folder>/tsconfig.json`
+## Install Only the Tooling You Use
+
+`@staratlas/configs` exposes multiple surfaces, but its peers are marked optional so you can install only the tools you actually run.
+
+### OXC-only project (recommended default)
+
+```bash
+pnpm add -D @staratlas/configs oxlint oxfmt typescript
+```
+
+### Vite library project (non-Solid)
+
+```bash
+pnpm add -D @staratlas/configs vite typescript
+```
+
+Add Vite plugin peers only if you use helpers that need them.
+
+### Solid + Vite project
+
+```bash
+pnpm add -D @staratlas/configs vite typescript solid-js vite-plugin-solid-oxc solid-jsx-oxc vite-plugin-solid-svg
+```
+
+## How to Reduce Size / Complexity Further
+
+### 1. Prefer subpaths over broad usage
+
+Good:
+
+- `@staratlas/configs/oxc/oxlint-master.json`
+- `@staratlas/configs/base.json`
+- `@staratlas/configs/vite`
+
+Avoid (when unnecessary):
+
+- importing/using multiple surfaces if you only need one
+- adding ESLint/Prettier dependencies if you are standardizing on OXC
+
+### 2. Keep tooling local to the project that needs it
+
+In a monorepo, only install Vite/Solid deps in frontend packages (or root if shared by policy). Backend/CLI packages can use only TS + OXC.
+
+### 3. Copy configs locally if you need zero package coupling
+
+If a project must minimize dependency coupling, copy the exported JSON config into that repo and pin your own tool versions. You lose centralized updates, but gain maximum independence.
+
+## Current Exports
+
+### OXC
+
+- `@staratlas/configs/oxc/oxlint-master.json` (framework-neutral strict anti-tech-debt baseline)
+- `@staratlas/configs/oxc/oxlint-react.json` (React + JSX a11y strict variant)
+- `@staratlas/configs/oxc/oxlint-next.json` (Next strict variant)
+- `@staratlas/configs/oxc/oxfmt-master.json`
+
+### TypeScript
+
+- `@staratlas/configs/base.json`
+- `@staratlas/configs/solid.json`
+
+### Vite
+
+- `@staratlas/configs/vite`
+
+### Legacy (still supported)
+
+- `@staratlas/configs/eslint`
+- `@staratlas/configs/prettier`
+
+These remain for compatibility. OXC is the default lint/format path for this package.
+
+## Quick Start Recipes
+
+### Minimal OXC + TS project
+
+```bash
+pnpm add -D @staratlas/configs oxlint oxfmt typescript
+```
+
+`package.json`
+
 ```json
 {
-    "extends": ["@staratlas/configs/base.json", "@staratlas/configs/solid.json"],
-    "exclude": [
-        "node_modules",
-        "dist"
-    ],
-    "include": [
-        "src",
-        "vite.config.ts",
-        "eslint.config.ts"
-    ]
+  "scripts": {
+    "lint": "oxlint -c ./node_modules/@staratlas/configs/oxc/oxlint-master.json .",
+    "format": "oxfmt --check -c ./node_modules/@staratlas/configs/oxc/oxfmt-master.json .",
+    "format:fix": "oxfmt -c ./node_modules/@staratlas/configs/oxc/oxfmt-master.json ."
+  }
 }
 ```
-- We add the solid config.
 
-### `packages/<package_folder>/eslint.config.ts`
+`tsconfig.json`
+
+```json
+{
+  "extends": ["@staratlas/configs/base.json"],
+  "include": ["src"]
+}
+```
+
+### Minimal Vite library
+
+```bash
+pnpm add -D @staratlas/configs vite typescript
+```
+
+`vite.config.ts`
+
 ```ts
-import { base, ConfigArray, solid } from '@staratlas/configs/eslint';
-import { dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { cleanupConfig, combineConfigs, libConfig } from '@staratlas/configs/vite';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const config: ConfigArray = [
-  ...base(__dirname, './tsconfig.json', ['prettier.config.mjs']),
-  solid,
-] satisfies ConfigArray;
-
-export default config;
-```
-- We add the solid config.
-
-## Website instead of Library
-To create a website instead of a library, we just don't include the `libConfig` and `cleanupConfig` then add in the `polyfillConfig`. Solid is optional but included here for completeness.
-
-We also need to add an index.html pointing to our entrypoint. Example Solid app below.
-
-### `packages/<package_folder>/vite.config.ts`
-```ts
-import {
-  combineConfigs,
-  polyfillConfig,
-  solidConfig,
-} from '@staratlas/configs/vite';
-import { UserConfig } from 'vite';
-
-const config: UserConfig = combineConfigs(polyfillConfig(), solidConfig());
-
-export default config;
-
-```
-- `polyfillConfig`: Adds polyfills for older browsers and for Solana client libraries.
-
-### `packages/<package_folder>/index.html`
-```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <title><website_title></title>
-  </head>
-  <body>
-    <script type="module" src="/src/index.tsx"></script>
-  </body>
-</html>
+export default combineConfigs(libConfig('src/index.ts'), cleanupConfig());
 ```
 
-### `packages/<package_folder>/src/index.tsx`
-```tsx
-import { render } from 'solid-js/web';
+## Maintainers (this package)
 
-const root = document.createElement('div');
-document.body.appendChild(root);
+This package itself is OXC-first:
 
-const App = () => {
-  return <div>Hello World</div>;
-};
+- `pnpm lint` -> `oxlint`
+- `pnpm format` -> `oxfmt --check`
 
-render(() => <App />, root);
-```
-# Building this library
-Just run `pnpm build` to build the distribution files. Distribution files are included in the repo, so git dependencies are supported.
+Legacy build/export surfaces (`eslint`, `prettier`) are still published for downstream compatibility.

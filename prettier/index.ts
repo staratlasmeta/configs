@@ -1,9 +1,9 @@
-import { Options } from 'prettier';
+import type { Options } from 'prettier';
 
 export const base: Options = {
+  plugins: ['prettier-plugin-organize-imports'],
   singleQuote: true,
   trailingComma: 'all',
-  plugins: ['prettier-plugin-organize-imports'],
 };
 
 export const tailwind = (config: string): Options => ({

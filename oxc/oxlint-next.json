@@ -1,0 +1,36 @@
+{
+  "extends": ["./oxlint-react.json"],
+  "plugins": [
+    "react",
+    "unicorn",
+    "typescript",
+    "oxc",
+    "import",
+    "jest",
+    "vitest",
+    "jsx-a11y",
+    "nextjs",
+    "promise",
+    "node"
+  ],
+  "env": {
+    "builtin": true,
+    "browser": true,
+    "node": true
+  },
+  "rules": {
+    "node/no-process-env": "warn",
+    "nextjs/no-before-interactive-script-outside-document": "error",
+    "nextjs/no-css-tags": "error",
+    "nextjs/no-document-import-in-page": "error",
+    "nextjs/no-duplicate-head": "error",
+    "nextjs/no-img-element": "error",
+    "nextjs/no-head-element": "error",
+    "nextjs/no-html-link-for-pages": "error",
+    "nextjs/no-async-client-component": "error",
+    "nextjs/no-assign-module-variable": "error",
+    "nextjs/no-sync-scripts": "error",
+    "nextjs/no-title-in-document-head": "error",
+    "nextjs/no-unwanted-polyfillio": "error"
+  }
+}

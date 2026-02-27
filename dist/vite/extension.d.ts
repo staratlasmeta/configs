@@ -1,5 +1,6 @@
-import { crx, ManifestV3Export } from '@crxjs/vite-plugin';
-import { UserConfig } from 'vite';
+import type { ManifestV3Export } from '@crxjs/vite-plugin';
+import { crx } from '@crxjs/vite-plugin';
+import type { UserConfig } from 'vite';
 /**
  * Config for building browser extensions.
  * @param manifest - The manifest for the extension.

@@ -1,6 +1,6 @@
 import autoprefixer from 'autoprefixer';
 import tailwindcss from 'tailwindcss';
-import { UserConfig } from 'vite';
+import type { UserConfig } from 'vite';
 
 /**
  * Config for enabling Tailwind CSS.
